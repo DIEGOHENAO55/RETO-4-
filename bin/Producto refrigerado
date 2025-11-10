@@ -1,0 +1,15 @@
+public class ProductoRefrigerado extends Producto {
+    private String codigoOrganismo;
+
+    public ProductoRefrigerado(String fechaCaducidad, String numeroLote, String codigoOrganismo) {
+        super(fechaCaducidad, numeroLote);
+        this.codigoOrganismo = codigoOrganismo;
+    }
+
+    @Override
+    public String mostrarInfo() {
+        return "Producto Refrigerado\n" +
+               super.mostrarInfo() +
+               "\nCódigo del organismo: " + codigoOrganismo;
+    }
+}

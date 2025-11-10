@@ -1,0 +1,16 @@
+//Producto congelado
+public class ProductoCongelado extends Producto {
+    private double tempCongelacion;
+
+    public ProductoCongelado(String fechaCaducidad, String numeroLote, double tempCongelacion) {
+        super(fechaCaducidad, numeroLote);
+        this.tempCongelacion = tempCongelacion;
+    }
+
+    @Override
+    public String mostrarInfo() {
+        return "Producto Congelado\n" +
+               super.mostrarInfo() +
+               "\nTemperatura recomendada: " + tempCongelacion + "°C";
+    }
+}

@@ -1,0 +1,75 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Producto> productos = new ArrayList<>();
+        int opcion;
+
+        do {
+            System.out.println("\n--- MENÚ DE PRODUCTOS ---");
+            System.out.println("1. Crear Producto Fresco");
+            System.out.println("2. Crear Producto Refrigerado");
+            System.out.println("3. Crear Producto Congelado");
+            System.out.println("4. Mostrar todos los productos");
+            System.out.println("0. Salir");
+            System.out.print("Opción: ");
+            opcion = sc.nextInt();
+            sc.nextLine();
+
+            switch (opcion) {
+                case 1:
+                    System.out.print("Fecha de caducidad: ");
+                    String fc1 = sc.nextLine();
+                    System.out.print("Número de lote: ");
+                    String nl1 = sc.nextLine();
+                    System.out.print("Fecha de envasado: ");
+                    String fe = sc.nextLine();
+                    System.out.print("País de origen: ");
+                    String po = sc.nextLine();
+                    productos.add(new ProductoFresco(fc1, nl1, fe, po));
+                    break;
+
+                case 2:
+                    System.out.print("Fecha de caducidad: ");
+                    String fc2 = sc.nextLine();
+                    System.out.print("Número de lote: ");
+                    String nl2 = sc.nextLine();
+                    System.out.print("Código del organismo: ");
+                    String co = sc.nextLine();
+                    productos.add(new ProductoRefrigerado(fc2, nl2, co));
+                    break;
+
+                case 3:
+                    System.out.print("Fecha de caducidad: ");
+                    String fc3 = sc.nextLine();
+                    System.out.print("Número de lote: ");
+                    String nl3 = sc.nextLine();
+                    System.out.print("Temperatura de congelación: ");
+                    double tc = sc.nextDouble();
+                    sc.nextLine();
+                    productos.add(new ProductoCongelado(fc3, nl3, tc));
+                    break;
+
+                case 4:
+                    System.out.println("\n--- LISTA DE PRODUCTOS ---");
+                    for (Producto p : productos) {
+                        System.out.println(p.mostrarInfo());
+                        System.out.println("----------------------------");
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Saliendo...");
+                    break;
+
+                default:
+                    System.out.println("Opción inválida");
+            }
+
+        } while (opcion != 0);
+
+        sc.close();
+    }
+}
